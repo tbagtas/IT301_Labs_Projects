@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+</head>
+<body>
+    <form>
+        <label for="email">Email: </label>
+        <input type="email" id="email">
+        <br><br>
+        <label for="password">Password: </label>
+        <input type="password" id="password"> 
+        <br><br>
+        <button id = 'log' type="button">Sign in</button>
+    </form>
+    <p id="message"></p>
+
+    <!-- Connects to Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    
+    <!-- Accesses the database -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    
+    <!-- Handles user login -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+        apiKey: "AIzaSyAxwDI_VQN3-Uw1XCHtYaDTdGK8kam_P5M",
+
+        authDomain: "studentdatabase-f145d.firebaseapp.com",
+
+        projectId: "studentdatabase-f145d",
+
+        storageBucket: "studentdatabase-f145d.firebasestorage.app",
+
+        messagingSenderId: "965082969641",
+
+        appId: "1:965082969641:web:690f30165ba71dccff8e38"
+        };
+
+        // Connect to Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Connect to Firestore
+        const db = firebase.firestore();
+
+        const auth = firebase.auth();
+
+        //read input
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const log = document.getElementById('log');
+        const message = document.getElementById('message');
+
+        log.addEventListener('click', async() => {
+            try {
+                const cred = await auth.signInWithEmailAndPassword(
+                    email.value.trim(), password.value);
+                const uid = cred.user.uid;
+                const userDoc = await db.collection("Users").doc(uid).get();
+                
+                const role = userDoc.data().role;
+                if (role === "faculty") {
+                    window.location.href = "lab17.html";
+                } else {
+                    window.location.href = "student.html";
+                }
+            } catch (error) {
+                message.textContent = "Login failed. Check your details. " + message.error;
+            }
+        });
+
+
+
+    </script>
+</body>
+</html>
