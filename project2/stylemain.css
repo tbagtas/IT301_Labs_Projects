@@ -50,23 +50,6 @@ nav h1 a{
     align-items: center;
     margin-right: 10px;
 }
-#nav-left form{
-    display: flex;
-}
-#search-bar{
-    border: 2px solid;
-    border-radius: 30px;
-    margin-left: 5vh;
-    margin-right: 0.5vh;
-    height: 3vh;
-    width: 15vh;
-    font-size: 12px;
-}
-#nav-left button{
-    border-radius: 20px;
-    padding: 5px;
-    width: 25px;
-}
 
 #nav-right{
     display: flex;
@@ -164,7 +147,8 @@ nav h1 a{
     width: 120px;
     color: white;
 }
-.playlist-card{
+.playlist-card,
+.artist-card{
     cursor: pointer;
 }
 
@@ -182,7 +166,7 @@ nav h1 a{
     border: 2px solid black;
     font-size: 40px;
     color: #b3b3b3;
-    transition: box-shadow 0.15s;
+    transition: box-shadow;
 }
 .preview-cover img,
 .playlist-cover img,
@@ -195,7 +179,8 @@ nav h1 a{
 .preview-card:hover .preview-cover,
 .playlist-card:hover .playlist-cover,
 .playlist-card.selected .playlist-cover,
-.artist-card:hover .artist-photo{
+.artist-card:hover .artist-photo,
+.artist-card.selected .artist-photo{
     box-shadow: 0px 0px 15px 3px #FF0000;
 }
 
@@ -205,6 +190,7 @@ nav h1 a{
     margin: 12px 0 0;
     font-size: 18px;
     font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 #tracklist{
@@ -252,8 +238,15 @@ nav h1 a{
     font-size: 14px;
     text-transform: uppercase;
 }
-#track-list .track:hover{
+#track-list .track{
+    cursor: pointer;
+}
+#track-list .track:hover,
+#track-list .track.selected{
     background-color: #2e2e2e;
+}
+#track-list .track.selected{
+    box-shadow: inset 4px 0 0 #FF0000;
 }
 
 .track-info{
@@ -278,55 +271,110 @@ nav h1 a{
     font-size: 15px;
 }
 
+.track-link{
+    color: #b3b3b3;
+    font-size: 18px;
+    text-decoration: none;
+}
+.track-link:hover{
+    color: #FF0000;
+}
+
+
+#login-box,
+.popup{
+    border: 2px solid black;
+    background-color: #414141;
+    box-shadow: 0px 0px 20px 3px #FF0000;
+    padding: 20px 40px 30px;
+}
 #login-box{
     display: flex;
     flex-direction: column;
     align-items: center;
     margin: auto;
-    border: 2px solid black;
-    background-color: #414141;
-    box-shadow: 0px 0px 20px 3px #FF0000;
-    padding: 20px 40px 30px;
     width: 100%;
     max-width: 320px;
 }
-#login-box h2{
+.popup{
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 340px;
+}
+#login-box h2,
+.popup h2{
     margin-top: 0;
     color: white;
 }
-#login-box form{
+.popup h2{
+    text-align: center;
+}
+#login-box form,
+.popup form{
     display: flex;
     flex-direction: column;
+}
+#login-box form{
     width: 100%;
 }
-#login-box label{
+#login-box label,
+.popup label{
     color: white;
     font-size: 18px;
     margin-bottom: 5px;
 }
-#login-box input{
+#login-box input,
+.popup input{
     border: 2px solid black;
     border-radius: 30px;
     padding: 8px 15px;
     margin-bottom: 20px;
     font-size: 14px;
 }
-#login-box input:focus{
+#login-box input:focus,
+.popup input:focus{
     outline: none;
     border-color: rgb(175, 4, 4);
     box-shadow: 0px 0px 8px #FF0000;
 }
-#login-box button{
+#login-box button,
+.popup-buttons button{
     background-color: rgb(175, 4, 4);
     border: 2px solid black;
     border-radius: 30px;
-    padding: 10px;
     font-family: inherit;
-    font-size: 20px;
     cursor: pointer;
 }
-#login-box button:hover{
+#login-box button{
+    padding: 10px;
+    font-size: 20px;
+}
+.popup-buttons button{
+    padding: 10px 20px;
+    font-size: 18px;
+}
+#login-box button:hover,
+.popup-buttons button:hover{
     background-color: #FF0000;
+}
+.popup-buttons button:hover{
+    box-shadow: 0px 0px 12px #FF0000;
+}
+.popup::backdrop{
+    background-color: rgba(0, 0, 0, 0.7);
+}
+.popup-message{
+    color: white;
+    text-align: center;
+    margin: 0 0 15px;
+}
+.popup-message:empty{
+    display: none;
+}
+.popup-buttons{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
 }
 
 footer{
@@ -338,7 +386,16 @@ footer{
     text-align: center;
 }
 
-@media (max-width: 600px){
+#username-display{
+    color: white;
+    font-size: 32px;
+    margin: 25px 40px 0;
+}
+#username-display:empty{
+    display: none;
+}
+
+@media (max-width: 720px){
     nav{
         flex-wrap: wrap;
         justify-content: center;
@@ -351,11 +408,6 @@ footer{
         flex-wrap: wrap;
         justify-content: center;
         margin-right: 0;
-    }
-    #search-bar{
-        height: 26px;
-        width: 100px;
-        margin-left: 10px;
     }
     #nav-right{
         width: 100%;
@@ -424,7 +476,58 @@ footer{
         font-size: 16px;
     }
 
-    #login-box{
+
+    #username-display{
+        font-size: 22px;
+        margin: 20px 15px 0;
+    }
+
+    #login-box,
+    .popup{
         padding: 20px;
+    }
+}
+
+/* ---------- Admin table ---------- */
+.admin-table-wrap{
+    width: 100%;
+    overflow-x: auto;
+}
+
+#user-table{
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    color: white;
+    background-color: #2e2e2e;
+}
+
+#user-table th,
+#user-table td{
+    padding: 12px 16px;
+    border: 1px solid #555;
+    text-align: left;
+}
+
+#user-table th{
+    background-color: rgb(175, 4, 4);
+    color: black;
+}
+
+#user-table tbody tr:nth-child(even){
+    background-color: #383838;
+}
+
+.admin-page main{
+    gap: 18px;
+}
+
+@media (max-width: 700px){
+    .admin-page main{
+        margin: 20px 16px;
+    }
+
+    .admin-page #page-top{
+        margin: 24px 16px 0;
     }
 }

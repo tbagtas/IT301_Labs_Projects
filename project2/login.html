@@ -25,9 +25,65 @@
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" placeholder="Enter your password">
 
-                <button type="submit">Log In</button>
+                <button id="login" type="button">Log In</button>
             </form>
+            <p id="message"></p>
         </div>
+
+
+    <!-- Connects to Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    
+    <!-- Accesses the database -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    
+    <!-- Handles user login -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+
+    <script>
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCx3tWQtVc2sLpBkUjzMignbDyimJjbIoE",
+            authDomain: "notspotify-49f19.firebaseapp.com",
+            projectId: "notspotify-49f19",
+            storageBucket: "notspotify-49f19.firebasestorage.app",
+            messagingSenderId: "288181279455",
+            appId: "1:288181279455:web:60161b65fbeeb10603676a"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+
+        const db = firebase.firestore();
+
+        const auth = firebase.auth();
+
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const log = document.getElementById('login');
+        const message = document.getElementById('message');
+
+        log.addEventListener('click', async() => {
+            try {
+                // keep the login only for this tab/window, so the site starts logged out next time
+                await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+
+                const cred = await auth.signInWithEmailAndPassword(
+                    email.value.trim(), password.value);
+                const uid = cred.user.uid;
+                const userDoc = await db.collection("users").doc(uid).get();
+                
+                const role = userDoc.data().role;
+                if (role === "admin") {
+                    window.location.href = "admin.html";
+                } else {
+                    window.location.href = "index.html";
+                }
+            } catch (error) {
+                message.textContent = "Login failed. Check your details. " + error.message;
+            }
+        });
+
+    </script>
     </main>
 
     <footer>

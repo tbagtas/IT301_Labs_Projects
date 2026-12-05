@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Spotify: Admin</title>
+     <script src="https://kit.fontawesome.com/0c5bdac1be.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Monoton&family=Neuton:ital,wght@0,200;0,300;0,400;0,700;0,800;1,400&family=New+Rocker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=explicit" />
+    <link rel="stylesheet" href="stylemain.css">
+</head>
+<body class="admin-page">
+    <nav>
+        <div id="nav-left" class="monoton-regular">
+            <h1><a href="index.html">Not Spotify</a> <i class="fa-solid fa-compact-disc"></i></h1>
+        </div>
+        <div id="nav-right">
+            <a href="admin.html" id="admin-link" hidden>Admin <i class="fa-solid fa-user-shield"></i></a>
+            <a href="login.html" id="auth-link">Login <i class="fa-solid fa-user"></i></a>
+        </div>
+    </nav>
+
+    <div id="page-top">
+        <h2 id="playlist-header">User Activity</h2>
+    </div>
+
+    <main>
+        <div class="admin-table-wrap">
+            <table id="user-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Playlists</th>
+                        <th>Songs</th>
+                        <th>Artists</th>
+                    </tr>
+                </thead>
+                <tbody id="user-table-body"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="notSpotify.js"></script>
+
+    <script>
+        
+    </script>
+</body>
+</html>

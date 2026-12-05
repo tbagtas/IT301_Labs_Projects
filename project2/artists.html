@@ -14,17 +14,15 @@
     <nav>
         <div id="nav-left" class="monoton-regular">
             <h1><a href="index.html">Not Spotify</a> <i class="fa-solid fa-compact-disc"></i></h1>
-            <form>
-                <input type="text" id="search-bar" placeholder="Enter a song or artist">
-                <button><i class="fa-solid fa-magnifying-glass"></i></button>
-            </form>
         </div>
         <div id="nav-right">
             <a href="playlists.html">My Playlists <i class="fa-solid fa-music"></i></a>
             <a href="artists.html">My Artists <i class="fa-solid fa-face-grin-stars"></i></a>
-            <a href="login.html">User <i class="fa-solid fa-user"></i></a>
+            <a href="login.html" id="auth-link">Login <i class="fa-solid fa-user"></i></a>
         </div>
     </nav>
+
+    <h1 id="username-display"></h1>
 
     <div id="page-top">
         <h2 id="artist-header">Your Artists</h2>
@@ -41,8 +39,100 @@
         </ul>
     </main>
 
+    <dialog id="artist-popup" class="popup">
+        <h2>Add Artist</h2>
+        <form>
+            <label for="artist-name">Artist Name</label>
+            <input type="text" id="artist-name" name="name" placeholder="Enter the artist's name" required>
+
+            <label for="<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Spotify - Artists</title>
+    <script src="https://kit.fontawesome.com/0c5bdac1be.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stylemain.css">
+</head>
+<body>
+    <nav>
+        <div id="nav-left" class="monoton-regular">
+            <h1><a href="index.html">Not Spotify</a> <i class="fa-solid fa-compact-disc"></i></h1>
+        </div>
+        <div id="nav-right">
+            <a href="playlists.html">My Playlists <i class="fa-solid fa-music"></i></a>
+            <a href="artists.html">My Artists <i class="fa-solid fa-face-grin-stars"></i></a>
+            <a href="admin.html" id="admin-link" hidden>Admin <i class="fa-solid fa-user-shield"></i></a>
+            <a href="login.html" id="auth-link">Login <i class="fa-solid fa-user"></i></a>
+        </div>
+    </nav>
+
+    <h1 id="username-display"></h1>
+
+    <div id="page-top">
+        <h2 id="artist-header">Your Artists</h2>
+        <div id="artist-buttons">
+            <button id="add-artist">Add Artist <i class="fa-solid fa-plus"></i></button>
+            <button id="edit-artist">Edit Artist <i class="fa-solid fa-pen"></i></button>
+            <button id="remove-artist">Remove Artist <i class="fa-solid fa-trash"></i></button>
+        </div>
+    </div>
+
+    <main>
+        <ul id="artist-grid">
+
+        </ul>
+    </main>
+
+    <dialog id="artist-popup" class="popup">
+        <h2>Add Artist</h2>
+        <form>
+            <label for="artist-name">Artist Name</label>
+            <input type="text" id="artist-name" name="name" placeholder="Enter the artist's name" required>
+
+            <label for="artist-photo">Photo URL</label>
+            <input type="text" id="artist-photo" name="photoUrl" placeholder="Optional">
+
+            <p class="popup-message"></p>
+            <div class="popup-buttons">
+                <button type="submit">Save</button>
+                <button type="button" class="popup-cancel">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+
     <footer>
         &copy; Trevor Bagtas
     </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="notSpotify.js"></script>
+</body>
+</html>artist-photo">Photo URL</label>
+            <input type="text" id="artist-photo" name="photoUrl" placeholder="Optional">
+
+            <p class="popup-message"></p>
+            <div class="popup-buttons">
+                <button type="submit">Save</button>
+                <button type="button" class="popup-cancel">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+
+    <footer>
+        &copy; Trevor Bagtas
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="notSpotify.js"></script>
 </body>
 </html>

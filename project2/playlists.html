@@ -10,24 +10,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylemain.css">
 </head>
+
 <body>
     <nav>
         <div id="nav-left" class="monoton-regular">
             <h1><a href="index.html">Not Spotify</a> <i class="fa-solid fa-compact-disc"></i></h1>
-            <form>
-                <input type="text" id="search-bar" placeholder="Enter a song or artist">
-                <button><i class="fa-solid fa-magnifying-glass"></i></button>
-            </form>
         </div>
+
         <div id="nav-right">
             <a href="playlists.html">My Playlists <i class="fa-solid fa-music"></i></a>
             <a href="artists.html">My Artists <i class="fa-solid fa-face-grin-stars"></i></a>
-            <a href="login.html">User <i class="fa-solid fa-user"></i></a>
+            <a href="admin.html" id="admin-link" hidden>Admin <i class="fa-solid fa-user-shield"></i></a>
+            <a href="login.html" id="auth-link">Login <i class="fa-solid fa-user"></i></a>
         </div>
     </nav>
 
+    <h1 id="username-display"></h1>
+
     <div id="page-top">
         <h2 id="playlist-header">Your Playlists</h2>
+
         <div id="playlist-buttons">
             <button id="new-playlist">New Playlist <i class="fa-solid fa-plus"></i></button>
             <button id="edit-playlist">Edit Playlist <i class="fa-solid fa-pen"></i></button>
@@ -55,15 +57,65 @@
                 <span>#</span>
                 <span>Title</span>
                 <span>Album</span>
-                <span>Time</span>
+                <span>Link</span>
             </div>
+
             <ul id="track-list">
             </ul>
         </section>
     </main>
 
+    <dialog id="playlist-popup" class="popup">
+        <h2>New Playlist</h2>
+
+        <form>
+            <label for="playlist-name">Playlist Name</label>
+            <input type="text" id="playlist-name" name="name" placeholder="Enter a playlist name" required>
+
+            <label for="playlist-cover">Cover Image URL</label>
+            <input type="text" id="playlist-cover" name="coverUrl" placeholder="Optional">
+
+            <p class="popup-message"></p>
+
+            <div class="popup-buttons">
+                <button type="submit">Save</button>
+                <button type="button" class="popup-cancel">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="song-popup" class="popup">
+        <h2>Add Song</h2>
+
+        <form>
+            <label for="song-title">Title</label>
+            <input type="text" id="song-title" name="title" placeholder="Enter the song title" required>
+
+            <label for="song-artist">Artist</label>
+            <input type="text" id="song-artist" name="artist" placeholder="Enter the artist" required>
+
+            <label for="song-album">Album</label>
+            <input type="text" id="song-album" name="album" placeholder="Enter the album">
+
+            <label for="song-link">Song Link</label>
+            <input type="url" id="song-link" name="link" placeholder="https://... (optional)">
+
+            <p class="popup-message"></p>
+
+            <div class="popup-buttons">
+                <button type="submit">Save</button>
+                <button type="button" class="popup-cancel">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
     <footer>
         &copy; Trevor Bagtas
     </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="notSpotify.js"></script>
 </body>
 </html>
