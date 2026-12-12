@@ -395,6 +395,7 @@ footer{
     display: none;
 }
 
+/* Media Queries */
 @media (max-width: 720px){
     nav{
         flex-wrap: wrap;
@@ -488,7 +489,7 @@ footer{
     }
 }
 
-/* ---------- Admin table ---------- */
+/* Display for the admin table */
 .admin-table-wrap{
     width: 100%;
     overflow-x: auto;

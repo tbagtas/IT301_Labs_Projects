@@ -11,12 +11,15 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=explicit" />
     <link rel="stylesheet" href="stylemain.css">
 </head>
+
+/* The admin role has a hidden tab meant for them to prevent regular listeners from accessing all users */
 <body class="admin-page">
     <nav>
         <div id="nav-left" class="monoton-regular">
             <h1><a href="index.html">Not Spotify</a> <i class="fa-solid fa-compact-disc"></i></h1>
         </div>
         <div id="nav-right">
+            \* Hidden until notSpotify.js confirms the user is an admin *\
             <a href="admin.html" id="admin-link" hidden>Admin <i class="fa-solid fa-user-shield"></i></a>
             <a href="login.html" id="auth-link">Login <i class="fa-solid fa-user"></i></a>
         </div>
@@ -26,6 +29,7 @@
         <h2 id="playlist-header">User Activity</h2>
     </div>
 
+/* Table format for displayed users */
     <main>
         <div class="admin-table-wrap">
             <table id="user-table">
@@ -37,6 +41,7 @@
                         <th>Artists</th>
                     </tr>
                 </thead>
+                /* JS file inserts rows */
                 <tbody id="user-table-body"></tbody>
             </table>
         </div>
@@ -47,8 +52,5 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
     <script src="notSpotify.js"></script>
 
-    <script>
-        
-    </script>
 </body>
 </html>
